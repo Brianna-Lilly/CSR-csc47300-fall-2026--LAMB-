@@ -1,30 +1,34 @@
 import { useEffect, useState } from 'react';
 import FeatureView from './components/FeatureView';
 import DirectoryModal from './components/DirectoryModal';
+import Clock from './components/Clock';
+import Sky from './components/Sky';
+import { useClock } from './hooks/useClock';
+import { mapBuildings } from './data/mapBuildings';
 
-const NIGHT_MODE_KEY = 'lambNightMode';
+// Page background colors: full day and full night
+const DAY_COLOR = [135, 179, 122]; // #87B37A
+const NIGHT_COLOR = [26, 36, 27]; // #1a241b
 
-function getInitialNightMode(): boolean {
-  try {
-    return window.localStorage.getItem(NIGHT_MODE_KEY) === 'true';
-  } catch {
-    return false;
-  }
+function mixColor(daylight: number): string {
+  const rgb = DAY_COLOR.map((day, i) =>
+    Math.round(NIGHT_COLOR[i] + (day - NIGHT_COLOR[i]) * daylight)
+  );
+  return `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
 }
 
 function App() {
   const [selectedBuilding, setSelectedBuilding] = useState<string | null>(null);
   const [showDirectory, setShowDirectory] = useState<boolean>(false);
-  const [nightMode, setNightMode] = useState<boolean>(getInitialNightMode);
+  const { now, daylight } = useClock();
+  const nightMode = daylight < 0.5;
 
   useEffect(() => {
+    // Background fades gradually as the sun sets
+    document.body.style.backgroundColor = mixColor(daylight);
+    // Existing night-mode styles (dark pop-ups, dimmed map) switch on after dusk
     document.body.classList.toggle('night-mode', nightMode);
-    try {
-      window.localStorage.setItem(NIGHT_MODE_KEY, String(nightMode));
-    } catch {
-      // Ignore storage write errors in restricted browser modes
-    }
-  }, [nightMode]);
+  }, [daylight, nightMode]);
 
   const showFeature = (building: string): void => {
     setSelectedBuilding(building);
@@ -36,56 +40,43 @@ function App() {
 
   return (
     <div className="container">
+      {/* STARS & MOON (fade in at night) */}
+      <Sky daylight={daylight} />
+
       {/* LEFT SIDE - MAP */}
       <div className="side">
         <div className="map-container">
           <img src="/images/CCNYMap.png" alt="CCNY Map" />
 
-          <div
-            className="building building-s"
-            onClick={() => showFeature('Shepard')}
-          >
-            <img src="/images/barn3.png" alt="Shepard" />
-          </div>
-
-          <div
-            className="building building-m"
-            onClick={() => showFeature('Marshak')}
-          >
-            <img src="/images/barn2.png" alt="Marshak" />
-          </div>
-
-          <div
-            className="building building-n"
-            onClick={() => showFeature('NAC')}
-          >
-            <img src="/images/barn1.png" alt="NAC" />
-          </div>
+          {/* BUILDINGS (add new ones in src/data/mapBuildings.ts) */}
+          {mapBuildings.map((b) => (
+            <div
+              key={b.id}
+              className={`building building-${b.cssKey}`}
+              onClick={() => showFeature(b.id)}
+            >
+              <div className="building-art">
+                <img src={b.image} alt={b.name} />
+                <span className="building-label">{b.label}</span>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 
       {/* RIGHT SIDE - BUILDING NAMES */}
       <div className="side">
-        <div
-          className="title title-s"
-          onClick={() => showFeature('Shepard')}
-        >
-          Shepard Hall
-        </div>
-
-        <div
-          className="title title-m"
-          onClick={() => showFeature('Marshak')}
-        >
-          Marshak Science Building
-        </div>
-
-        <div
-          className="title title-n"
-          onClick={() => showFeature('NAC')}
-        >
-          North Academic Center
-        </div>
+        {mapBuildings
+          .filter((b) => b.showTitle)
+          .map((b) => (
+            <div
+              key={b.id}
+              className={`title title-${b.cssKey}`}
+              onClick={() => showFeature(b.id)}
+            >
+              {b.name}
+            </div>
+          ))}
       </div>
 
       {/* BUILDING POP-UP */}
@@ -97,7 +88,7 @@ function App() {
         />
       )}
 
-      {/* DIRECTORY & NIGHT MODE BUTTONS */}
+      {/* LAMB ICON, CLOCK & DIRECTORY BUTTON */}
       <div className="directory-btn-container">
         <img
           src={
@@ -109,13 +100,7 @@ function App() {
           className="mode-lamb-icon"
         />
 
-        <button
-          type="button"
-          className="floating-directory-btn"
-          onClick={() => setNightMode((prev) => !prev)}
-        >
-          {nightMode ? 'Day Mode' : 'Night Mode'}
-        </button>
+        <Clock now={now} isNight={nightMode} />
 
         <button
           type="button"

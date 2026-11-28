@@ -72,7 +72,7 @@ body{
   font-size: 1.5vw;
   position: relative;
   display: block;
-  left: 14%;
+  left: 12%;
 }
 
 .title:hover{
@@ -81,15 +81,15 @@ body{
 }
 
 .title-n {
-  top: 47.4vw;  
+  top: 46.2vw;  
 }
 
 .title-s {
-  top: 23.5vw;  
+  top: 23vw;  
 }
 
 .title-m {
-  top: 45.2vw;  
+  top: 44.2vw;  
 }
 
 /*hidden overlay - after clicking building*/
@@ -711,4 +711,127 @@ body.night-mode .floating-directory-btn:hover {
 body.night-mode .mode-lamb-icon {
   background-color: #2b2b2b;
   border-color: #444444;
+}
+
+/* Clock (replaces the Night Mode button) + smooth day/night fade */
+body {
+  transition: background-color 1s ease;
+}
+
+.clock-pill {
+  background-color: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 30px;
+  padding: 10px 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #1e293b;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+body.night-mode .clock-pill {
+  background-color: #2b2b2b;
+  color: #f1f5f9;
+  border-color: #444444;
+}
+
+
+/* Stars & moon */
+.sky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none; /* never blocks clicks on the map */
+  z-index: 1;
+}
+
+.stars,
+.moonlight,
+.moon {
+  transition: opacity 1s ease;
+}
+
+.star {
+  position: absolute;
+  background: #fffbe6;
+  border-radius: 50%;
+  box-shadow: 0 0 4px 1px rgba(255, 251, 230, 0.7);
+  animation: twinkle ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.moon {
+  position: absolute;
+  top: 5vh;
+  right: 6vw;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  /* the offset shadow makes the crescent shape */
+  box-shadow: -18px 8px 0 0 #fdf6c3;
+  filter: drop-shadow(0 0 14px rgba(255, 248, 200, 0.65));
+}
+
+/* soft blue light spreading from the moon's corner */
+.moonlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 92% 8%,
+    rgba(170, 195, 255, 0.22),
+    transparent 45%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star {
+    animation: none;
+  }
+}
+
+/* Building labels drawn on top of the barn images */
+.building-art {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.building-art img {
+  position: static;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.building-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 3vw; 
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  /* dark outline on all sides, then a soft shadow behind it */
+  text-shadow:
+    -1px -1px 0 #000,
+     1px -1px 0 #000,
+    -1px  1px 0 #000,
+     1px  1px 0 #000,
+     0 2px 6px rgba(0, 0, 0, 0.9),
+     0 0 12px rgba(0, 0, 0, 0.8);
+  pointer-events: none; /* clicks go through to the building */
+  user-select: none;
+  transition: transform 0.2s ease;
+}
+
+.building:hover .building-label {
+  transform: translate(-50%, -50%) scale(1.05); /* grows with the barn */
 }
