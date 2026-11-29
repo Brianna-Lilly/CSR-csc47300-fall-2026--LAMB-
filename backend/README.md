@@ -2,12 +2,6 @@
 
 FastAPI server for the site. It reads and writes to Supabase and sends JSON back to the React app.
 
-## First time setup
-
-1. In Supabase, open the SQL Editor and run `supabase/schema.sql`, then `supabase/profiles.sql`.
-2. Make a `.env` file in the project root with `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (both are in Supabase under Project Settings → API). Never commit this file.
-3. Install everything:
-
 ```
 cd backend
 python3 -m venv venv

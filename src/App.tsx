@@ -23,7 +23,6 @@ function mixColor(daylight: number): string {
 function App() {
   const [selectedBuilding, setSelectedBuilding] = useState<string | null>(null);
   const [showDirectory, setShowDirectory] = useState<boolean>(false);
-  const [nightMode, setNightMode] = useState<boolean>(getInitialNightMode);
   const { user } = useAuth();
   const navigate = useNavigate();
   const { now, daylight } = useClock();
