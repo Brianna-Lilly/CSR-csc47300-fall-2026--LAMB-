@@ -56,6 +56,9 @@ function AuthForm() {
 
   const switchMode = (next: "login" | "signup") => {
     setMode(next);
+    setEmail("");
+    setPassword("");
+    setUsername("");
     setError("");
   };
 
@@ -91,13 +94,14 @@ function AuthForm() {
         </div>
       </div>
 
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} autoComplete="off">
         {!isLogin && (
           <>
             <label htmlFor="auth-username">Username</label>
             <input
               id="auth-username"
               required
+              autoComplete="off"
               minLength={3}
               maxLength={20}
               pattern="[A-Za-z0-9_]+"
@@ -113,7 +117,7 @@ function AuthForm() {
           id="auth-email"
           type="email"
           required
-          autoComplete="email"
+          autoComplete="off"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
@@ -124,7 +128,8 @@ function AuthForm() {
           type="password"
           required
           minLength={6}
-          autoComplete={isLogin ? "current-password" : "new-password"}
+          // "new-password" stops the browser from filling in saved logins
+          autoComplete="new-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
