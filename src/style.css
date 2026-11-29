@@ -3,6 +3,7 @@ body{
   font-family: Verdana, Geneva, Tahoma, sans-serif;
   margin: 0;
   padding: 0;
+  overflow-x: hidden;
 }
 
 .container {
@@ -13,7 +14,8 @@ body{
   &:has(.building-m:hover) .title-m,
   &:has(.building-n:hover) .title-n,
   &:has(.building-s:hover) .title-s{
-  transform: scale(1.6) translate(18.5%);
+  transform: scale(1.12);
+  transform-origin: left center;
   color: white;
   }
   /* makes building brighter when hovering over text/title*/
@@ -26,11 +28,21 @@ body{
 
 .side {
   flex: 1;
+  min-width: 0;
+  position: relative;
+}
+
+.map-container {
+  position: relative;
+  width: 100%;
 }
 
 .map-container img{
   position: absolute;
-  width: 100%;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  max-width: none;
   height: auto;
 }
 
@@ -68,28 +80,37 @@ body{
 }
 
 .title {
-  color: #e5ecf4;
-  font-size: 1.5vw;
+  color: #ffffff;
+  font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 600;
+  font-size: 1.65vw;
+  letter-spacing: -0.02em;
+  -webkit-font-smoothing: antialiased;
   position: relative;
   display: block;
-  left: 12%;
+  left: 14.5%;
+  max-width: 80%;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
 }
 
 .title:hover{
-  transform: scale(1.6) translate(18.5%);
+  transform: scale(1.12);
+  transform-origin: left center;
   color: white;
 }
 
 .title-n {
-  top: 46.2vw;  
+  top: 47.4vw;  
 }
 
 .title-s {
-  top: 23vw;  
+  top: 23.5vw;  
 }
 
 .title-m {
-  top: 44.2vw;  
+  top: 45.2vw;  
 }
 
 /*hidden overlay - after clicking building*/
@@ -990,7 +1011,7 @@ body.night-mode .clock-pill {
 
 /* Building labels drawn on top of the barn images */
 .building-art {
-  position: absolute;
+  position: relative;
   top: 0;
   left: 0;
   width: 100%;
