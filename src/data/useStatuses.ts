@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 
-import { fetchStatuses, type StatusMap } from "./buildingData";
+import { fetchStatuses } from "./api";
+import type { StatusMap } from "./buildingData";
 
 export function useStatuses() {
   const [statuses, setStatuses] = useState<StatusMap>({});

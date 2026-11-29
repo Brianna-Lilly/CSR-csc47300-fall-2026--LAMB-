@@ -4,11 +4,13 @@ import {
   buildingData,
   getCrowdingLabel,
   getEquipmentKey,
+  getEquipmentOnFloor,
   getStatus,
   isEscalator,
   type EquipmentLists,
   type StatusMap
 } from '../data/buildingData';
+import { useAuth } from '../data/auth';
 import { useStatuses } from '../data/useStatuses';
 import ReportModal from './ReportModal';
 
@@ -244,15 +246,23 @@ function EquipmentLayout({
   onSelect
 }: EquipmentLayoutProps) {
 
-  const node = (name?: string) => (
-    <EquipmentNode
-      key={name}
-      name={name}
-      status={name ? getStatus(statuses, getEquipmentKey(buildingID, floor, name)) : null}
-      loading={loading}
-      onSelect={onSelect}
-    />
-  );
+  const { user, isSaved, toggleSaved } = useAuth();
+
+  const node = (name?: string) => {
+    const key = name ? getEquipmentKey(buildingID, floor, name) : '';
+
+    return (
+      <EquipmentNode
+        key={name}
+        name={name}
+        status={name ? getStatus(statuses, key) : null}
+        loading={loading}
+        saved={isSaved(key)}
+        onToggleSave={user ? () => toggleSaved(key) : undefined}
+        onSelect={onSelect}
+      />
+    );
+  };
 
   return (
 
@@ -339,6 +349,15 @@ function EquipmentLayout({
 
       )}
 
+      {/* ANY NEW BUILDING without its own layout yet */}
+      {!['Marshak', 'NAC', 'Shepard'].includes(buildingID) && (
+
+        <div className="equipment-row-pair">
+          {getEquipmentOnFloor(buildingID, floor).map(node)}
+        </div>
+
+      )}
+
     </>
 
   );
@@ -350,10 +369,12 @@ interface EquipmentNodeProps {
   name?: string;
   status: { working: string; crowding: string } | null;
   loading: boolean;
+  saved: boolean;
+  onToggleSave?: () => void;
   onSelect: (name: string) => void;
 }
 
-function EquipmentNode({ name, status, loading, onSelect }: EquipmentNodeProps) {
+function EquipmentNode({ name, status, loading, saved, onToggleSave, onSelect }: EquipmentNodeProps) {
 
   if (!name || !status) return null;
 
@@ -368,6 +389,20 @@ function EquipmentNode({ name, status, loading, onSelect }: EquipmentNodeProps) 
       title="Click to report status"
       onClick={() => onSelect(name)}
     >
+
+      {onToggleSave && (
+        <button
+          type="button"
+          className={`star-btn ${saved ? "saved" : ""}`}
+          title={saved ? "Remove from My Route" : "Add to My Route"}
+          onClick={(e) => {
+            e.stopPropagation();
+            onToggleSave();
+          }}
+        >
+          {saved ? "★" : "☆"}
+        </button>
+      )}
 
       <span>{name}</span>
 

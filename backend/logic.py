@@ -39,16 +39,21 @@ def pick_crowding(reports: list[dict], now: datetime) -> str:
     return latest["crowding"]
 
 
-def should_change(
+def reports_since_change(
     status_row: dict | None, reports: list[dict], new_working: str, now: datetime
-) -> bool:
+) -> list[dict]:
     since = now - REPORT_WINDOW
     if status_row:
         since = max(since, parse_time(status_row["confirmed_at"]))
 
-    reporters = {
-        r["email"].strip().lower()
-        for r in reports
+    return [
+        r for r in reports
         if r["working"] == new_working and parse_time(r["created_at"]) >= since
-    }
+    ]
+
+
+# older reports from before accounts only have an email, so fall back to that
+def should_change(reports: list[dict]) -> bool:
+    reporters = {r.get("user_id") or r.get("email") for r in reports}
+    reporters.discard(None)
     return len(reporters) >= REPORTS_TO_CHANGE

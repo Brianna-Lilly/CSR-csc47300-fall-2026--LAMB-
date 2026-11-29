@@ -1,10 +1,12 @@
 import { useState, type FormEvent } from "react";
+import { useNavigate } from "react-router-dom";
 
+import { submitReport } from "../data/api";
+import { useAuth } from "../data/auth";
 import {
   buildingData,
   getEquipmentKey,
   getEquipmentOnFloor,
-  submitReport,
 } from "../data/buildingData";
 
 interface ReportModalProps {
@@ -23,6 +25,8 @@ function ReportModal({
   onSubmitted,
 }: ReportModalProps) {
   const building = buildingData[buildingID];
+  const { user } = useAuth();
+  const navigate = useNavigate();
 
   const [selectedFloor, setSelectedFloor] = useState(floor ?? building.floors[0]);
   const options = getEquipmentOnFloor(buildingID, selectedFloor);
@@ -30,7 +34,6 @@ function ReportModal({
   const [selectedEquipment, setSelectedEquipment] = useState(
     equipment && options.includes(equipment) ? equipment : options[0] || ""
   );
-  const [email, setEmail] = useState("");
   const [working, setWorking] = useState("unknown");
   const [crowding, setCrowding] = useState("unknown");
   const [details, setDetails] = useState("");
@@ -61,7 +64,6 @@ function ReportModal({
     try {
       result = await submitReport({
         key: getEquipmentKey(buildingID, selectedFloor, selectedEquipment),
-        email: email.trim(),
         working,
         crowding,
         details: details.trim(),
@@ -88,6 +90,26 @@ function ReportModal({
     setSubmitted(true);
     onSubmitted();
   };
+
+  if (!user) {
+    return (
+      <div className="report-modal" style={{ display: "flex" }}>
+        <div className="report-modal-content">
+          <button type="button" className="close-button" onClick={onClose} />
+
+          <h2>Report Status</h2>
+          <p>Log in to send a report.</p>
+          <button
+            type="button"
+            className="report-submit"
+            onClick={() => navigate("/profile")}
+          >
+            Log In or Sign Up
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="report-modal" style={{ display: "flex" }}>
@@ -152,17 +174,6 @@ function ReportModal({
             <option value="moderate">🐑🐑🐑 Moderate</option>
             <option value="heavy">🐑🐑🐑🐑🐑 Heavy</option>
           </select>
-
-          <label htmlFor="report-email">Email</label>
-          <input
-            id="report-email"
-            type="email"
-            required
-            placeholder="you@citymail.cuny.edu"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            disabled={submitted}
-          />
 
           <label htmlFor="report-details">Details (optional)</label>
           <textarea

@@ -90,8 +90,6 @@ export const buildingData: BuildingDataMap = {
   },
 };
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
-
 export function isEscalator(name: string): boolean {
   return name.toLowerCase().includes("escalator");
 }
@@ -127,33 +125,16 @@ export interface EquipmentState {
 
 export type StatusMap = Record<string, EquipmentState>;
 
-export interface NewReport {
-  key: string;
-  email: string;
-  working: string;
-  crowding: string;
-  details: string;
-}
-
 export function getStatus(statuses: StatusMap, key: string): EquipmentState {
   return statuses[key] || { working: "yes", crowding: "low" };
 }
 
-export async function fetchStatuses(): Promise<StatusMap> {
-  const res = await fetch(`${API_URL}/api/status`);
-  if (!res.ok) throw new Error("Couldn't load equipment status");
-  return res.json();
-}
-
-export async function submitReport(report: NewReport): Promise<ReportResult> {
-  const res = await fetch(`${API_URL}/api/reports`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(report),
-  });
-  if (!res.ok) throw new Error("Couldn't send report");
-  const data = await res.json();
-  return data.result;
+export function describeKey(key: string): string {
+  const parts = key.split("|");
+  const building = buildingData[parts[0]]?.title || parts[0];
+  const name = parts[parts.length - 1];
+  const floor = parts.length === 3 ? ` (Floor ${parts[1]})` : "";
+  return `${building} · ${name}${floor}`;
 }
 
 export function getCrowdingLabel(crowding: string): string {

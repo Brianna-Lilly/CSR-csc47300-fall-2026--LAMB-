@@ -3,39 +3,35 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from typing import Literal
 
-from dotenv import load_dotenv
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, EmailStr, Field
-from supabase import create_client
+from pydantic import BaseModel, Field
 
+from db import supabase
 from logic import (
     CROWDING_WINDOW,
     REPORT_WINDOW,
     current_working,
     pick_crowding,
+    reports_since_change,
     should_change,
 )
-
-load_dotenv()
-
-supabase = create_client(
-    os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_ROLE_KEY"]
-)
+from users import current_user, router as users_router
 
 app = FastAPI(title="Campus Facilities Manager API")
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=os.getenv("FRONTEND_ORIGIN", "http://localhost:5173").split(","),
-    allow_methods=["GET", "POST"],
+    allow_methods=["GET", "POST", "PATCH", "DELETE"],
     allow_headers=["*"],
 )
+
+app.include_router(users_router)
 
 
 class ReportIn(BaseModel):
     key: str = Field(min_length=1, max_length=100)
-    email: EmailStr
     working: Literal["yes", "no", "unknown"] = "unknown"
     crowding: Literal["low", "moderate", "heavy", "unknown"] = "unknown"
     details: str = Field("", max_length=500)
@@ -83,12 +79,12 @@ def get_statuses():
 
 
 @app.post("/api/reports")
-def create_report(report: ReportIn):
+def create_report(report: ReportIn, user: dict = Depends(current_user)):
     now = datetime.now(timezone.utc)
 
     supabase.table("reports").insert({
         "equipment_key": report.key,
-        "email": report.email.strip().lower(),
+        "user_id": user["id"],
         "working": report.working,
         "crowding": report.crowding,
         "details": report.details.strip(),
@@ -104,15 +100,16 @@ def create_report(report: ReportIn):
 
     matching = (
         supabase.table("reports")
-        .select("email, working, created_at")
+        .select("id, user_id, email, working, created_at")
         .eq("equipment_key", report.key)
         .eq("working", report.working)
         .gte("created_at", (now - REPORT_WINDOW).isoformat())
         .execute()
         .data
     )
+    counted = reports_since_change(status_row, matching, report.working, now)
 
-    if not should_change(status_row, matching, report.working, now):
+    if not should_change(counted):
         return {"result": "pending"}
 
     supabase.table("equipment_status").upsert({

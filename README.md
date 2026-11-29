@@ -47,3 +47,19 @@ The technology stack may be adjusted as the project develops.
 
 # 7. Project Goal
 Our ultimate goal is to develop a functional web application that provides the CCNY campus community with an easy way to monitor elevator and escalator availability.
+
+# 8. Running the Project
+The app runs as two servers, so use two terminal tabs.
+
+**Backend (API)** — http://localhost:8000
+```
+cd backend
+source venv/bin/activate
+uvicorn main:app --reload
+```
+
+**Frontend (React)** — http://localhost:5173
+```
+npm install
+npm run dev
+```
