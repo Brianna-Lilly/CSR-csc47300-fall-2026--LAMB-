@@ -22,6 +22,7 @@ function mixColor(daylight: number): string {
 
 function App() {
   const [selectedBuilding, setSelectedBuilding] = useState<string | null>(null);
+  const [hoveredBuilding, setHoveredBuilding] = useState<string | null>(null);
   const [showDirectory, setShowDirectory] = useState<boolean>(false);
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -57,7 +58,9 @@ function App() {
           {mapBuildings.map((b) => (
             <div
               key={b.id}
-              className={`building building-${b.cssKey}`}
+              className={`building building-${b.cssKey} ${
+                hoveredBuilding === b.id ? 'building-highlight' : ''
+              }`}
               onClick={() => showFeature(b.id)}
             >
               <div className="building-art">
@@ -74,16 +77,19 @@ function App() {
 
       {/* RIGHT SIDE - BUILDING NAMES */}
       <div className="side">
-        {mapBuildings
-          .map((b) => (
-            <div
-              key={b.id}
-              className={`title title-${b.cssKey}`}
-              onClick={() => showFeature(b.id)}
-            >
-              {b.name}
-            </div>
-          ))}
+        {mapBuildings.map((b) => (
+          <div
+            key={b.id}
+            className={`title title-${b.cssKey} ${
+              hoveredBuilding === b.id ? 'title-highlight' : ''
+            }`}
+            onMouseEnter={() => setHoveredBuilding(b.id)}
+            onMouseLeave={() => setHoveredBuilding(null)}
+            onClick={() => showFeature(b.id)}
+          >
+            {b.name}
+          </div>
+        ))}
       </div>
 
       {/* BUILDING POP-UP */}

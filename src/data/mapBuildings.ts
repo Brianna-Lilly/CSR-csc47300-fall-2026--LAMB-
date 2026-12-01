@@ -8,8 +8,8 @@ export interface MapBuilding {
   label: string; // short text drawn on top of the building image
   cssKey: string; // used for the CSS classes building-<cssKey> / title-<cssKey>
   image: string; // path inside public/, e.g. '/images/barn3.png'
-  showTitle: boolean; // false if the name is already part of CCNYMap.png
-  //note, will change show title + background
+  showTitle: boolean; // title = one on building, feel free to show or not
+  //left it off for ease of positioning, also since some are smaller than others
 }
 
 export const mapBuildings: MapBuilding[] = [
@@ -54,7 +54,7 @@ export const mapBuildings: MapBuilding[] = [
     showTitle: false,
   },
   {
-    id: 'Compton-Goethals',
+    id: 'Compton',
     name: 'Compton-Goethals Hall',
     label: 'Compton-Goethals Hall',
     cssKey: 'cg',
@@ -62,7 +62,7 @@ export const mapBuildings: MapBuilding[] = [
     showTitle: false,
   },
   {
-    id: 'Townsend Harris',
+    id: 'Townsend',
     name: 'Townsend Harris Hall',
     label: 'Townsend Harris',
     cssKey: 't',

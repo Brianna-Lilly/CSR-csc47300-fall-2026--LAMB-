@@ -1,5 +1,4 @@
-/*equipment directory pop up
-see reportmodal for use */
+/*equipment directory pop up*/
 
 import {
   buildingData,

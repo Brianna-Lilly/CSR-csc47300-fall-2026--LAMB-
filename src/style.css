@@ -10,20 +10,6 @@ body{
   display: flex;
   width: 100vw;
   height: 100vh;
-  /* makes text bigger when hovering over building*/
-  &:has(.building-m:hover) .title-m,
-  &:has(.building-n:hover) .title-n,
-  &:has(.building-s:hover) .title-s{
-  transform: scale(1.12);
-  transform-origin: left center;
-  color: white;
-  }
-  /* makes building brighter when hovering over text/title*/
-  &:has(.title-m:hover) .building-m img,
-  &:has(.title-n:hover) .building-n img,
-  &:has(.title-s:hover) .building-s img {
-  filter: brightness(125%);
-  }
 }
 
 .side {
@@ -747,13 +733,6 @@ body.night-mode .building img {
   filter: brightness(0.85);
 }
 
-body.night-mode .building:hover img,
-body.night-mode .container:has(.title-m:hover) .building-m img,
-body.night-mode .container:has(.title-n:hover) .building-n img,
-body.night-mode .container:has(.title-s:hover) .building-s img {
-  filter: brightness(1.15);
-}
-
 body.night-mode .feature-content,
 body.night-mode .report-modal-content {
   background: #262626;
@@ -1171,4 +1150,20 @@ body.night-mode .clock-pill {
 
 .building:hover .building-label {
   transform: translate(-50%, -50%) scale(1.05); /* grows with the barn */
+}
+
+/* hover related things for all buildings */
+.title-highlight {
+  transform: scale(1.12);
+  transform-origin: left center;
+  color: white;
+}
+
+.building-highlight img {
+  filter: brightness(125%);
+  transition: filter 0.2s ease;
+}
+
+body.night-mode .building-highlight img {
+  filter: brightness(115%);
 }

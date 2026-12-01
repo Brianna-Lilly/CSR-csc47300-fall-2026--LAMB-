@@ -88,6 +88,85 @@ export const buildingData: BuildingDataMap = {
       },
     },
   },
+  /*TO BE UPDATED */
+  Steinman: {
+    title: "Steinman Hall",
+    description: "Information about Steinman",
+    floors: [1, 2, 3, 4, 5, 6],
+    equipment: {
+      default: {
+        frontElevators: ["Left Side 1", "Left Side 2"],
+        escalators: [],
+        middleElevators: ["Right Side 1", "Right Side 2"],
+        backElevators: [],
+      },
+    },
+  },
+  Baskerville: {
+    title: "Baskerville Hall",
+    description: "Information about Baskerville",
+    floors: [1, 2, 3, 4, 5, 6],
+    equipment: {
+      default: {
+        frontElevators: ["Left Side 1", "Left Side 2"],
+        escalators: [],
+        middleElevators: ["Right Side 1", "Right Side 2"],
+        backElevators: [],
+      },
+    },
+  },
+  Compton: {
+    title: "Compton-Goethals Hall",
+    description: "Information about Compton-Goethals",
+    floors: [1, 2, 3, 4],
+    equipment: {
+      default: {
+        frontElevators: ["Elevator 1"],
+        escalators: [],
+        middleElevators: ["Elevator 2"],
+        backElevators: [],
+      },
+    },
+  },
+  Townsend: {
+    title: "Townsend Harris Hall",
+    description: "Information about Townsend Harris",
+    floors: [1, 2, 3, 4, 5],
+    equipment: {
+      default: {
+        frontElevators: [],
+        escalators: [],
+        middleElevators: ["Elevator 1"],
+        backElevators: [],
+      },
+    },
+  },
+  Wingate: {
+    title: "Wingate Hall",
+    description: "Information about Wingate",
+    floors: [1, 2, 3],
+    equipment: {
+      default: {
+        frontElevators: ["Elevator 1"],
+        escalators: [],
+        middleElevators: [],
+        backElevators: [],
+      },
+    },
+  },
+  Wille: {
+    title: "Wille Administration Building",
+    description: "Information about Wille",
+    floors: [1, 2, 3],
+    equipment: {
+      default: {
+        frontElevators: ["Elevator 1"],
+        escalators: [],
+        middleElevators: [],
+        backElevators: [],
+      },
+    },
+  },
 };
 
 export function isEscalator(name: string): boolean {
