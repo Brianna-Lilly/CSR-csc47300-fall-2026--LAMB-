@@ -175,20 +175,64 @@ body{
   color: white;
 }
 
-.title-n {
-  top: 46.6vw;  
-}
-
 .title-s {
   top: 23.4vw;  
+}
+
+.title-st {
+  top: 21.4vw;
+}
+
+.title-b {
+  top: 23.3vw;
+}
+
+.title-cg {
+  top: 25.2vw;
+}
+
+.title-t {
+  top: 27.2vw;
+}
+
+.title-w {
+  top: 29vw;
 }
 
 .title-m {
   top: 44.8vw;  
 }
 
+.title-n {
+  top: 46.6vw;  
+}
+
+.title-wa {
+  top: 38.8vw;
+}
+
+.title-sp {
+  top: 40.8vw;
+}
+
+.title-a {
+  top: 42.7vw;
+}
+
+.title-sc {
+  top: 44.6vw;
+}
+
 .title-tt {
-  top: 62.4vw;  
+  top: 46.6vw;  
+}
+
+.title-c {
+  top: 48.5vw;
+}
+
+.title-r {
+  top: 50.4vw;
 }
 
 /*hidden overlay - after clicking building*/
