@@ -47,7 +47,7 @@ body{
 }
 
 .building {
-  position: relative;
+  position: absolute;
   display: block;
 }
 
@@ -56,23 +56,97 @@ body{
   display: block;
 }
 
+/*BUILDINGS IN NUM. ORDER */
+.building-s {
+  top: 20vw;  
+  left: 50%;
+  width: 22%;
+}
+
+.building-st {
+  top: 6vw;  
+  left: 45%;
+  width: 20%;
+}
+
+.building-b {
+  top: 14vw;  
+  left: 24%;
+  width: 25%;
+}
+
+.building-cg {
+  top: 16vw;  
+  left: 11.5%;
+  width: 19%;
+}
+
+.building-t {
+  top: 22vw;  
+  left: 7%;
+  width: 30%;
+}
+
+.building-w {
+  top: 29vw;  
+  left: 30%;
+  width: 14%;
+}
+
+.building-m {
+  top: 40vw;  
+  left: 44%;
+  width: 28%;
+}
+
 .building-n {
-  top: 42vw;  
+  top: 45vw;  
   left: 12%;
   width: 35%;
 }
 
-.building-s {
-  top: 20vw;  
-  left: 50%;
+.building-wa {
+  top: 32vw;  
+  left: 54%;
+  width: 16%;
+}
+
+.building-sp {
+  top: 65vw;  
+  left: 47%;
   width: 25%;
 }
 
-.building-m {
-  top: 38vw;  
-  left: 46%;
-  width: 30%;
+.building-a {
+  top: 74vw;  
+  left: 33%;
+  width: 21%;
 }
+
+.building-sc {
+  top: 82vw;
+  left: 35%;
+  width: 15%;
+}
+
+.building-tt {
+  top: 103vw;  
+  left: 75%;
+  width: 28%;
+}
+
+.building-c {
+  top: 93vw;  
+  left: 58%;
+  width: 27%;
+}
+
+.building-r {
+  top: 89vw;  
+  left: 80%;
+  width: 22%;
+}
+/*end of buildings*/
 
 .building:hover img {
   transform: scale(1.05);
@@ -102,15 +176,19 @@ body{
 }
 
 .title-n {
-  top: 47.4vw;  
+  top: 46.6vw;  
 }
 
 .title-s {
-  top: 23.5vw;  
+  top: 23.4vw;  
 }
 
 .title-m {
-  top: 45.2vw;  
+  top: 44.8vw;  
+}
+
+.title-tt {
+  top: 62.4vw;  
 }
 
 /*hidden overlay - after clicking building*/

@@ -62,7 +62,10 @@ function App() {
             >
               <div className="building-art">
                 <img src={b.image} alt={b.name} />
-                <span className="building-label">{b.label}</span>
+                {/* testing */}
+                {b.showTitle && (
+                  <span className="building-label">{b.label}</span>
+                )}
               </div>
             </div>
           ))}
@@ -72,7 +75,6 @@ function App() {
       {/* RIGHT SIDE - BUILDING NAMES */}
       <div className="side">
         {mapBuildings
-          .filter((b) => b.showTitle)
           .map((b) => (
             <div
               key={b.id}
