@@ -57,8 +57,13 @@ body{
 
 .building-b {
   top: 14vw;  
-  left: 24%;
+  left: 26%;
   width: 25%;
+  z-index: 2; /*render it above Compton-Goethals*/
+}
+
+.building-b .building-art img {
+  clip-path: inset(0 34% 0 0);
 }
 
 .building-cg {
@@ -1132,17 +1137,20 @@ body.night-mode .clock-pill {
   transform: translate(-50%, -50%);
   color: #ffffff;
   font-weight: 800;
-  font-size: 3vw; 
-  letter-spacing: 0.03em;
-  white-space: nowrap;
+  font-size: 1.5vw;
+  max-width: 92%;
+  text-align: center;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  white-space: normal;
   /* dark outline on all sides, then a soft shadow behind it */
   text-shadow:
     -1px -1px 0 #000,
      1px -1px 0 #000,
     -1px  1px 0 #000,
-     1px  1px 0 #000,
-     0 2px 6px rgba(0, 0, 0, 0.9),
-     0 0 12px rgba(0, 0, 0, 0.8);
+     1px  1px 0 #000;
+     /* 0 2px 6px rgba(0, 0, 0, 0.9),
+     0 0 12px rgba(0, 0, 0, 0.8); */
   pointer-events: none; /* clicks go through to the building */
   user-select: none;
   transition: transform 0.2s ease;

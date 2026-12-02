@@ -56,7 +56,7 @@ export const mapBuildings: MapBuilding[] = [
   {
     id: 'Compton',
     name: 'Compton-Goethals Hall',
-    label: 'Compton-Goethals Hall',
+    label: 'Compton-Goethals',
     cssKey: 'cg',
     image: '/images/Barn6.png',
     showTitle: false,

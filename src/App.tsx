@@ -55,23 +55,26 @@ function App() {
           <img src="/images/CCNYMap.png" alt="CCNY Map" />
 
           {/* BUILDINGS (add new ones in src/data/mapBuildings.ts) */}
-          {mapBuildings.map((b) => (
-            <div
-              key={b.id}
-              className={`building building-${b.cssKey} ${
-                hoveredBuilding === b.id ? 'building-highlight' : ''
-              }`}
-              onClick={() => showFeature(b.id)}
-            >
-              <div className="building-art">
-                <img src={b.image} alt={b.name} />
-                {/* testing */}
-                {b.showTitle && (
-                  <span className="building-label">{b.label}</span>
-                )}
+          {mapBuildings.map((b) => {
+            const isHay = b.image.toLowerCase().includes('/images/hay');
+            return (
+              <div
+                key={b.id}
+                className={`building building-${b.cssKey} ${
+                  hoveredBuilding === b.id ? 'building-highlight' : ''
+                }`}
+                onClick={() => showFeature(b.id)}
+              >
+                <div className="building-art">
+                  <img src={b.image} alt={b.name} />
+                  {/* testing */}
+                  {!isHay && (
+                    <span className="building-label">{b.label}</span>
+                  )}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
