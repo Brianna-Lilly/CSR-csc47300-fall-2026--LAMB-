@@ -75,6 +75,29 @@ function App() {
               </div>
             );
           })}
+
+          {/* LITTLE LAMBS ON THE GRASS */}
+          {[
+            { id: 'grass-lamb-1', slot: '1' },
+            { id: 'grass-lamb-2', slot: '2' },
+            { id: 'grass-lamb-3', slot: '3' },
+            { id: 'grass-lamb-4', slot: '4' },
+          ].map((lamb) => (
+            <img
+              key={lamb.id}
+              src={
+                nightMode
+                  ? '/images/Lamb_Icon_Asleep.png'
+                  : '/images/Lamb_Icon_Awake.png'
+              }
+              alt={
+                nightMode
+                  ? `Sleeping lamb ${lamb.slot} on the grass`
+                  : `Awake lamb ${lamb.slot} on the grass`
+              }
+              className={`grass-lamb grass-lamb-${lamb.slot}`}
+            />
+          ))}
         </div>
       </div>
 

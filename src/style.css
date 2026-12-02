@@ -23,7 +23,7 @@ body{
   width: 100%;
 }
 
-.map-container img{
+.map-container > img {
   position: absolute;
   top: 0;
   left: 0;
@@ -1174,4 +1174,36 @@ body.night-mode .clock-pill {
 
 body.night-mode .building-highlight img {
   filter: brightness(115%);
+}
+
+/* Little lambs on the grass */
+img.grass-lamb {
+  position: absolute;
+  width: 3vw !important;
+  max-width: 48px !important;
+  height: auto !important;
+  pointer-events: none;
+  user-select: none;
+  z-index: 15;
+  transition: transform 0.2s ease, filter 0.25s ease;
+}
+
+img.grass-lamb-1 {
+  top: 11vw;
+  left: 35%;
+}
+
+img.grass-lamb-2 {
+  top: 88vw;
+  left: 70%;
+}
+
+img.grass-lamb-3 {
+  top: 70vw;
+  left: 22%;
+}
+
+img.grass-lamb-4 {
+  top: 100vw;
+  left: 28%;
 }
