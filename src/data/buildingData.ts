@@ -92,6 +92,7 @@ export const buildingData: BuildingDataMap = {
   Steinman: {
     title: "Steinman Hall",
     description: "Information about Steinman",
+    /*floor order: C, CM, B,1, 2, 2M, ....*/
     floors: [1, 2, 3, 4, 5, 6],
     equipment: {
       default: {

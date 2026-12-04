@@ -8,6 +8,7 @@ import Clock from './components/Clock';
 import Sky from './components/Sky';
 import { useClock } from './hooks/useClock';
 import { mapBuildings } from './data/mapBuildings';
+import HayModal from './components/HayModal';
 
 // Page background colors: full day and full night
 const DAY_COLOR = [135, 179, 122]; // #87B37A
@@ -24,10 +25,12 @@ function App() {
   const [selectedBuilding, setSelectedBuilding] = useState<string | null>(null);
   const [hoveredBuilding, setHoveredBuilding] = useState<string | null>(null);
   const [showDirectory, setShowDirectory] = useState<boolean>(false);
+  const [selectedHayBuilding, setSelectedHayBuilding] = useState<string | null>(null);
   const { user } = useAuth();
   const navigate = useNavigate();
   const { now, daylight } = useClock();
   const nightMode = daylight < 0.5;
+  
 
   useEffect(() => {
     // Background fades gradually as the sun sets
@@ -56,15 +59,22 @@ function App() {
 
           {/* BUILDINGS (add new ones in src/data/mapBuildings.ts) */}
           {mapBuildings.map((b) => {
-            const isHay = b.image.toLowerCase().includes('/images/hay');
-            return (
-              <div
-                key={b.id}
-                className={`building building-${b.cssKey} ${
-                  hoveredBuilding === b.id ? 'building-highlight' : ''
-                }`}
-                onClick={() => showFeature(b.id)}
-              >
+              const isHay = b.image.toLowerCase().includes('/images/hay');
+
+              return (
+                <div
+                  key={b.id}
+                  className={`building building-${b.cssKey} ${
+                    hoveredBuilding === b.id ? 'building-highlight' : ''
+                  }`}
+                  onClick={() => {
+                    if (isHay) {
+                      setSelectedHayBuilding(b.name);
+                    } else {
+                      showFeature(b.id);
+                    }
+                  }}
+                >
                 <div className="building-art">
                   <img src={b.image} alt={b.name} />
                   {/* testing */}
@@ -124,6 +134,14 @@ function App() {
           key={selectedBuilding}
           buildingID={selectedBuilding}
           onClose={closeFeature}
+        />
+      )}
+
+      {/* HAY POP-UP */}
+      {selectedHayBuilding && (
+        <HayModal
+          buildingName={selectedHayBuilding}
+          onClose={() => setSelectedHayBuilding(null)}
         />
       )}
 
